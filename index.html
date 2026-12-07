@@ -6,57 +6,55 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07130f">
 <title>MediaSave Pro — Video & Audio</title>
-
 <style>
 :root{
---bg:#07130f;--panel:#0e1d17;--panel2:#13271e;
---line:#20382c;--green:#21c47b;--mint:#9af0c5;
---white:#f4fff8;--muted:#91a99b;--amber:#f3c66b
+--bg:#07130f;--panel:#0e1d17;--green:#21c47b;
+--mint:#9af0c5;--white:#f4fff8;--muted:#91a99b;
 }
 *{box-sizing:border-box}
 body{
 margin:0;background:radial-gradient(ellipse at 50% -20%,#16452f 0,#07130f 52%);
-color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;
-min-height:100vh
+color:var(--white);font-family:system-ui,Arial,sans-serif;min-height:100vh
 }
 .wrap{max-width:760px;margin:auto;padding:18px 16px 38px}
 .top{display:flex;align-items:center;justify-content:space-between;padding:7px 2px 25px}
-.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:850;letter-spacing:-.5px}
+.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:850}
 .logo{
 width:43px;height:43px;border-radius:15px;
 background:linear-gradient(145deg,#40e69a,#08774b);
-display:grid;place-items:center;color:#042015;
-box-shadow:0 8px 24px #20c47b33
+display:grid;place-items:center;color:#042015;font-size:24px
 }
-.logo svg{width:24px}
-.pill{border:1px solid #315341;color:var(--mint);border-radius:30px;padding:7px 11px;font-size:11px;font-weight:750;letter-spacing:.5px}
+.pill{border:1px solid #315341;color:var(--mint);border-radius:30px;padding:7px 11px;font-size:11px;font-weight:750}
 .hero{text-align:center;padding:15px 5px 22px}
 .eyebrow{color:var(--mint);font-size:11px;letter-spacing:2px;font-weight:800}
-.hero h1{font-size:clamp(30px,8vw,44px);line-height:1.08;letter-spacing:-1.6px;margin:12px 0 10px}
-.hero h1 span{color:var(--green)}
-.hero p{color:var(--muted);font-size:14px;line-height:1.6;max-width:480px;margin:0 auto}
+h1{font-size:clamp(30px,8vw,44px);line-height:1.08;margin:12px 0 10px}
+h1 span{color:var(--green)}
+.hero p{color:var(--muted);font-size:14px;line-height:1.6;max-width:480px;margin:auto}
 .platforms{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0 24px}
 .platform{background:#10251b;border:1px solid #254432;color:#d9f4e4;border-radius:30px;padding:8px 12px;font-size:12px;font-weight:700}
-.platform span{margin-right:5px}
 .panel{background:linear-gradient(160deg,#10231a,#0b1913);border:1px solid #244231;border-radius:23px;padding:18px;box-shadow:0 18px 50px #0005}
 .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.panel-head strong{font-size:16px}
-.secure{font-size:11px;color:var(--mint);display:flex;align-items:center;gap:5px}
+.secure{font-size:11px;color:var(--mint)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;background:#07130f;border:1px solid #20382c;border-radius:14px;padding:4px;gap:4px;margin-bottom:16px}
-.tab{border:0;border-radius:11px;padding:12px 8px;background:transparent;color:var(--muted);font-size:14px;font-weight:800;cursor:pointer}
-.tab.active{background:linear-gradient(135deg,#24ce82,#0d9c60);color:#042015;box-shadow:0 5px 15px #16bd7330}
+.tab{border:0;border-radius:11px;padding:12px 8px;background:transparent;color:var(--muted);font-size:14px;font-weight:800}
+.tab.active{background:linear-gradient(135deg,#24ce82,#0d9c60);color:#042015}
 .label{font-size:12px;color:#c1d6c9;font-weight:700;display:block;margin:0 0 8px}
 .urlbox{display:flex;align-items:center;gap:8px;background:#07130f;border:1px solid #31513d;border-radius:14px;padding:5px 6px 5px 13px}
 .urlbox input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;font-size:14px;padding:10px 0}
 .urlbox input::placeholder{color:#688273}
-.paste{border:0;background:#1c3d2b;color:var(--mint);font-weight:800;padding:10px 12px;border-radius:10px;cursor:pointer}
-.primary{width:100%;border:0;border-radius:14px;margin-top:13px;padding:15px;background:linear-gradient(100deg,#28d487,#0ca365);color:#042015;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 9px 22px #13b96c24}
-.primary:disabled{opacity:.45;cursor:not-allowed}
+.paste{border:0;background:#1c3d2b;color:var(--mint);font-weight:800;padding:10px 12px;border-radius:10px}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .option{border:1px solid #294634;background:#0a1711;border-radius:13px;padding:11px}
 .option label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
 .option select{width:100%;background:transparent;color:#effff5;border:0;outline:0;font-size:13px;font-weight:750}
 .option select option{background:#10231a}
+.primary,.download{
+width:100%;border:0;border-radius:14px;margin-top:13px;padding:15px;
+background:linear-gradient(100deg,#28d487,#0ca365);
+color:#042015;font-size:15px;font-weight:900;cursor:pointer
+}
+.primary:disabled{opacity:.45}
+.download{display:none;background:linear-gradient(100deg,#f3c66b,#e5a832);color:#241900}
 .status{display:none;margin-top:13px;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .status.show{display:block}
 .status.info{background:#102b20;border:1px solid #285c40;color:#c6f5d9}
@@ -68,25 +66,17 @@ box-shadow:0 8px 24px #20c47b33
 .feature .ico{font-size:21px}
 .feature b{display:block;font-size:11px;margin-top:7px}
 .feature small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.ad{margin-top:18px;border:1px dashed #345140;border-radius:14px;text-align:center;padding:14px;color:#6e8978;font-size:10px;letter-spacing:.7px}
+.ad{margin-top:18px;border:1px dashed #345140;border-radius:14px;text-align:center;padding:14px;color:#6e8978;font-size:10px}
 footer{text-align:center;color:#6f8979;font-size:11px;line-height:1.7;padding:22px 8px 0}
-@media(min-width:600px){
-.wrap{padding-top:25px}.panel{padding:24px}.hero{padding-top:22px}.features{gap:12px}
-}
+@media(min-width:600px){.wrap{padding-top:25px}.panel{padding:24px}.hero{padding-top:22px}}
 </style>
 </head>
-
 <body>
 <div class="wrap">
 
 <header class="top">
 <div class="brand">
-<div class="logo">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M5 4.5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z"/>
-<path d="m10 8 6 4-6 4V8Z"/>
-</svg>
-</div>
+<div class="logo">▶</div>
 MediaSave
 </div>
 <span class="pill">PRO · BETA</span>
@@ -96,12 +86,11 @@ MediaSave
 <div class="eyebrow">YOUR MEDIA, ORGANIZED</div>
 <h1>Save what you<br><span>love to watch.</span></h1>
 <p>A clean place to manage video and audio links. Download only content you own or are allowed to save.</p>
-
 <div class="platforms">
-<span class="platform"><span>▶</span>YouTube</span>
-<span class="platform"><span>♪</span>TikTok</span>
-<span class="platform"><span>f</span>Facebook</span>
-<span class="platform"><span>◎</span>Instagram</span>
+<span class="platform">▶ YouTube</span>
+<span class="platform">♪ TikTok</span>
+<span class="platform">f Facebook</span>
+<span class="platform">◎ Instagram</span>
 <span class="platform">＋ More sources</span>
 </div>
 </section>
@@ -113,14 +102,13 @@ MediaSave
 </div>
 
 <div class="tabs">
-<button class="tab active" id="videoTab">▣ &nbsp;Video</button>
-<button class="tab" id="audioTab">♫ &nbsp;Audio / MP3</button>
+<button class="tab active" id="videoTab" type="button">▣ Video</button>
+<button class="tab" id="audioTab" type="button">♫ Audio / MP3</button>
 </div>
 
 <label class="label" for="url">Video or media link</label>
-
 <div class="urlbox">
-<input id="url" type="url" placeholder="Paste a link here..." autocomplete="url">
+<input id="url" type="url" placeholder="https://example.com/sample.mp4" autocomplete="url">
 <button class="paste" id="paste" type="button">Paste</button>
 </div>
 
@@ -135,7 +123,6 @@ MediaSave
 <option>360p</option>
 </select>
 </div>
-
 <div class="option">
 <label for="format">FORMAT</label>
 <select id="format">
@@ -145,12 +132,13 @@ MediaSave
 </div>
 </div>
 
-<button class="primary" id="check" type="button">Check supported link&nbsp; →</button>
+<button class="primary" id="check" type="button">Check supported link →</button>
 <div class="status" id="status" role="status"></div>
+<button class="download" id="download" type="button">⬇ Download File</button>
 
 <div class="note">
 <span>ⓘ</span>
-<span><b>Respect creators and platform rules.</b> This version checks direct media link formats through the MediaSave backend. It does not extract videos from social platforms, bypass restrictions, or convert audio yet. Use official download features or media you have permission to save.</span>
+<span><b>Respect creators and platform rules.</b> This version checks direct media link formats through the MediaSave backend. It does not extract videos from social platforms, bypass restrictions, or convert audio. Use official download features or media you have permission to save.</span>
 </div>
 </section>
 
@@ -161,29 +149,32 @@ MediaSave
 </section>
 
 <div class="ad">ADVERTISEMENT SPACE · ADS NOT ENABLED IN THIS BETA</div>
-
 <footer>
 MediaSave · Independent media utility<br>
 Not affiliated with YouTube, TikTok, Facebook or Instagram.<br>
 Only download media when you have the rights or permission.
 </footer>
-
 </div>
 
 <script>
-const API_URL = "https://mediasave-three.vercel.app";
-let mode = "video";
+const API_URL="https://mediasave-three.vercel.app";
+let mode="video";
+let validatedUrl="";
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 function showStatus(message,type="info"){
 $("status").className="status show "+type;
 $("status").textContent=message;
 }
 
+function hideDownload(){
+validatedUrl="";
+$("download").style.display="none";
+}
+
 function setMode(next){
 mode=next;
-
 $("videoTab").classList.toggle("active",mode==="video");
 $("audioTab").classList.toggle("active",mode==="audio");
 
@@ -196,15 +187,18 @@ $("quality").innerHTML=mode==="video"
 :'<option>High quality</option><option>Standard quality</option>';
 
 $("status").className="status";
-$("status").textContent="";
+hideDownload();
 }
 
 $("videoTab").onclick=()=>setMode("video");
 $("audioTab").onclick=()=>setMode("audio");
 
+$("url").addEventListener("input",hideDownload);
+
 $("paste").onclick=async()=>{
 try{
 $("url").value=await navigator.clipboard.readText();
+hideDownload();
 showStatus("Link pasted. Now check the supported link.","info");
 }catch(error){
 showStatus("Clipboard access unavailable. Press and hold the box, then choose Paste.","warn");
@@ -213,6 +207,7 @@ showStatus("Clipboard access unavailable. Press and hold the box, then choose Pa
 
 $("check").onclick=async()=>{
 const raw=$("url").value.trim();
+hideDownload();
 
 if(!raw){
 showStatus("Please paste a media link first.","warn");
@@ -252,14 +247,17 @@ return;
 
 if(result.supported===true){
 const format=result.format
-? " File format: "+String(result.format).toUpperCase()+"."
-: "";
+?" File format: "+String(result.format).toUpperCase()+"."
+:"";
 
 showStatus(
 "✓ "+(result.message||"Supported direct media link.")+
-format+" Actual downloading is not connected yet.",
+format+" You can try opening the direct file below.",
 "info"
 );
+
+validatedUrl=raw;
+$("download").style.display="block";
 }else{
 showStatus(
 result.message||
@@ -269,13 +267,17 @@ result.message||
 }
 
 }catch(error){
-showStatus("Cannot connect to MediaSave server. Please check your internet connection and try again.","warn");
+showStatus("Cannot connect to MediaSave server. Check your internet and try again.","warn");
 }finally{
 button.disabled=false;
-button.textContent="Check supported link  →";
+button.textContent="Check supported link →";
 }
 };
-</script>
 
+$("download").onclick=()=>{
+if(!validatedUrl)return;
+window.location.href=validatedUrl;
+};
+</script>
 </body>
 </html>
