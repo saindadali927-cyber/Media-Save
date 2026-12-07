@@ -1,51 +1,117 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07130f"><title>MediaSave — Video & Audio</title>
-<style>
-:root{--bg:#07130f;--panel:#0e1d17;--panel2:#13271e;--line:#20382c;--green:#21c47b;--mint:#9af0c5;--white:#f4fff8;--muted:#91a99b;--amber:#f3c66b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#16452f 0,#07130f 52%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
-.wrap{max-width:760px;margin:auto;padding:18px 16px 38px}.top{display:flex;align-items:center;justify-content:space-between;padding:7px 2px 25px}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:850;letter-spacing:-.5px}.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#40e69a,#08774b);display:grid;place-items:center;color:#042015;box-shadow:0 8px 24px #20c47b33}.logo svg{width:24px}.pill{border:1px solid #315341;color:var(--mint);border-radius:30px;padding:7px 11px;font-size:11px;font-weight:750;letter-spacing:.5px}
-.hero{text-align:center;padding:15px 5px 22px}.eyebrow{color:var(--mint);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(30px,8vw,44px);line-height:1.08;letter-spacing:-1.6px;margin:12px 0 10px}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);font-size:14px;line-height:1.6;max-width:480px;margin:0 auto}
-.platforms{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0 24px}.platform{background:#10251b;border:1px solid #254432;color:#d9f4e4;border-radius:30px;padding:8px 12px;font-size:12px;font-weight:700}.platform span{margin-right:5px}
-.panel{background:linear-gradient(160deg,#10231a,#0b1913);border:1px solid #244231;border-radius:23px;padding:18px;box-shadow:0 18px 50px #0005}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel-head strong{font-size:16px}.secure{font-size:11px;color:var(--mint);display:flex;align-items:center;gap:5px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:#07130f;border:1px solid #20382c;border-radius:14px;padding:4px;gap:4px;margin-bottom:16px}.tab{border:0;border-radius:11px;padding:12px 8px;background:transparent;color:var(--muted);font-size:14px;font-weight:800;cursor:pointer}.tab.active{background:linear-gradient(135deg,#24ce82,#0d9c60);color:#042015;box-shadow:0 5px 15px #16bd7330}
-.label{font-size:12px;color:#c1d6c9;font-weight:700;display:block;margin:0 0 8px}.urlbox{display:flex;align-items:center;gap:8px;background:#07130f;border:1px solid #31513d;border-radius:14px;padding:5px 6px 5px 13px}.urlbox input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;font-size:14px;padding:10px 0}.urlbox input::placeholder{color:#688273}.paste{border:0;background:#1c3d2b;color:var(--mint);font-weight:800;padding:10px 12px;border-radius:10px;cursor:pointer}
-.primary{width:100%;border:0;border-radius:14px;margin-top:13px;padding:15px;background:linear-gradient(100deg,#28d487,#0ca365);color:#042015;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 9px 22px #13b96c24}.primary:disabled{opacity:.45;cursor:not-allowed}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.option{border:1px solid #294634;background:#0a1711;border-radius:13px;padding:11px}.option label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.option select{width:100%;background:transparent;color:#effff5;border:0;outline:0;font-size:13px;font-weight:750}.option select option{background:#10231a}
-.status{display:none;margin-top:13px;padding:12px;border-radius:12px;font-size:12px;line-height:1.5}.status.show{display:block}.status.info{background:#102b20;border:1px solid #285c40;color:#c6f5d9}.status.warn{background:#302613;border:1px solid #705827;color:#f9e2a9}
-.note{display:flex;gap:10px;margin-top:14px;padding:12px;background:#0a1711;border:1px solid #20382c;border-radius:13px;color:var(--muted);font-size:11px;line-height:1.55}.note b{color:#d9f5e4}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.feature{background:#0d1b14;border:1px solid #1c3427;border-radius:14px;padding:13px 9px;text-align:center}.feature .ico{font-size:21px}.feature b{display:block;font-size:11px;margin-top:7px}.feature small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.ad{margin-top:18px;border:1px dashed #345140;border-radius:14px;text-align:center;padding:14px;color:#6e8978;font-size:10px;letter-spacing:.7px}
-footer{text-align:center;color:#6f8979;font-size:11px;line-height:1.7;padding:22px 8px 0}
-@media(min-width:600px){.wrap{padding-top:25px}.panel{padding:24px}.hero{padding-top:22px}.features{gap:12px}}
-</style></head>
-<body><div class="wrap">
-<header class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z"/><path d="m10 8 6 4-6 4V8Z"/></svg></div>MediaSave</div><span class="pill">BETA · V1.0</span></header>
-<section class="hero"><div class="eyebrow">YOUR MEDIA, ORGANIZED</div><h1>Save what you<br><span>love to watch.</span></h1><p>A clean place to manage video and audio links. Download only content you own or are allowed to save.</p>
-<div class="platforms"><span class="platform"><span>▶</span>YouTube</span><span class="platform"><span>♪</span>TikTok</span><span class="platform"><span>f</span>Facebook</span><span class="platform"><span>◎</span>Instagram</span><span class="platform">＋ More sources</span></div></section>
-<section class="panel"><div class="panel-head"><strong>Start with a link</strong><span class="secure">● Safe & simple</span></div>
-<div class="tabs"><button class="tab active" id="videoTab">▣ &nbsp;Video</button><button class="tab" id="audioTab">♫ &nbsp;Audio / MP3</button></div>
-<label class="label" for="url">Video or media link</label><div class="urlbox"><input id="url" type="url" placeholder="Paste a link here..." autocomplete="url"><button class="paste" id="paste">Paste</button></div>
-<div class="options"><div class="option"><label for="quality">QUALITY</label><select id="quality"><option>Best available</option><option>1080p</option><option>720p</option><option>480p</option><option>360p</option></select></div><div class="option"><label for="format">FORMAT</label><select id="format"><option value="mp4">MP4 video</option><option value="webm">WebM video</option></select></div></div>
-<button class="primary" id="check">Check supported link&nbsp; →</button>
-<div class="status" id="status" role="status"></div>
-<div class="note"><span>ⓘ</span><span><b>Respect creators and platform rules.</b> This first version does not extract videos from social platforms or bypass restrictions. Use official save/download features, or provide a direct media file URL that you own or have permission to download.</span></div>
-</section>
-<section class="features"><div class="feature"><div class="ico">🔗</div><b>Link checker</b><small>Check URL format</small></div><div class="feature"><div class="ico">📁</div><b>My downloads</b><small>Planned feature</small></div><div class="feature"><div class="ico">🛡️</div><b>Privacy first</b><small>No login required</small></div></section>
-<div class="ad">ADVERTISEMENT SPACE · ADS NOT ENABLED IN THIS BETA</div>
-<footer>MediaSave · Independent media utility<br>Not affiliated with YouTube, TikTok, Facebook or Instagram.<br>Only download media when you have the rights or permission.</footer>
-</div>
+
 <script>
-let mode="video";const $=id=>document.getElementById(id);
-function setMode(next){mode=next;$("videoTab").classList.toggle("active",mode==="video");$("audioTab").classList.toggle("active",mode==="audio");$("format").innerHTML=mode==="video"?'<option value="mp4">MP4 video</option><option value="webm">WebM video</option>':'<option value="mp3">MP3 audio</option><option value="m4a">M4A audio</option>';$("quality").innerHTML=mode==="video"?'<option>Best available</option><option>1080p</option><option>720p</option><option>480p</option><option>360p</option>':'<option>High quality</option><option>Standard quality</option>';$("status").className="status";$("status").textContent=""}
-$("videoTab").onclick=()=>setMode("video");$("audioTab").onclick=()=>setMode("audio");
-$("paste").onclick=async()=>{try{$("url").value=await navigator.clipboard.readText();$("status").className="status show info";$("status").textContent="Link pasted. Select Check supported link to continue."}catch(e){$("status").className="status show warn";$("status").textContent="Clipboard access is unavailable. Press and hold the box, then choose Paste."}};
-$("check").onclick=()=>{const raw=$("url").value.trim();let u;try{u=new URL(raw)}catch(e){$("status").className="status show warn";$("status").textContent="Please enter a valid complete URL beginning with https://";return}
-if(!["http:","https:"].includes(u.protocol)){$("status").className="status show warn";$("status").textContent="Only secure web links are accepted.";return}
-const host=u.hostname.toLowerCase().replace(/^www\./,"");const social=["youtube.com","youtu.be","m.youtube.com","tiktok.com","vm.tiktok.com","facebook.com","fb.watch","instagram.com"].some(d=>host===d||host.endsWith("."+d));
-$("status").className="status show "+(social?"warn":"info");
-$("status").textContent=social?"This is a social-platform link. Direct extraction is not available in this beta. Use the platform's official download/save option, or use an authorized direct media file URL. "+(mode==="audio"?"Audio conversion is not connected yet.":""):"Link format looks valid. Actual downloading requires a direct media-file URL and permission to save it. This beta does not yet include a media-hosting backend.";
+const API_URL = "https://mediasave-three.vercel.app";
+let mode = "video";
+
+const $ = id => document.getElementById(id);
+
+function showStatus(message, type = "info") {
+  $("status").className = "status show " + type;
+  $("status").textContent = message;
+}
+
+function setMode(next) {
+  mode = next;
+
+  $("videoTab").classList.toggle("active", mode === "video");
+  $("audioTab").classList.toggle("active", mode === "audio");
+
+  $("format").innerHTML = mode === "video"
+    ? '<option value="mp4">MP4 video</option><option value="webm">WebM video</option>'
+    : '<option value="mp3">MP3 audio</option><option value="m4a">M4A audio</option>';
+
+  $("quality").innerHTML = mode === "video"
+    ? '<option>Best available</option><option>1080p</option><option>720p</option><option>480p</option><option>360p</option>'
+    : '<option>High quality</option><option>Standard quality</option>';
+
+  $("status").className = "status";
+  $("status").textContent = "";
+}
+
+$("videoTab").onclick = () => setMode("video");
+$("audioTab").onclick = () => setMode("audio");
+
+$("paste").onclick = async () => {
+  try {
+    $("url").value = await navigator.clipboard.readText();
+    showStatus("Link pasted. Now check the supported link.", "info");
+  } catch (error) {
+    showStatus(
+      "Clipboard access unavailable. Press and hold the box, then choose Paste.",
+      "warn"
+    );
+  }
 };
-</script></body></html>
+
+$("check").onclick = async () => {
+  const raw = $("url").value.trim();
+
+  if (!raw) {
+    showStatus("Please paste a media link first.", "warn");
+    return;
+  }
+
+  let parsed;
+
+  try {
+    parsed = new URL(raw);
+  } catch (error) {
+    showStatus("Please enter a valid complete URL beginning with https://", "warn");
+    return;
+  }
+
+  if (parsed.protocol !== "https:") {
+    showStatus("Only secure HTTPS links are accepted.", "warn");
+    return;
+  }
+
+  const button = $("check");
+  button.disabled = true;
+  button.textContent = "Checking with MediaSave API...";
+
+  try {
+    const response = await fetch(API_URL + "/api/validate-link", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        url: raw
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      showStatus(result.message || "Unable to validate this link.", "warn");
+      return;
+    }
+
+    if (result.supported === true) {
+      showStatus(
+        "✓ " + result.message +
+        " File format: " + result.format.toUpperCase() +
+        ". Actual downloading is not connected yet.",
+        "info"
+      );
+    } else {
+      showStatus(
+        result.message ||
+        "This is not a supported direct media file. Use the platform's official download option.",
+        "warn"
+      );
+    }
+
+  } catch (error) {
+    showStatus(
+      "Cannot connect to MediaSave server. Please check your internet connection and try again.",
+      "warn"
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = "Check supported link  →";
+  }
+};
+</script>
+</body>
+</html>
