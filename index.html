@@ -5,7 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07130f">
+<meta name="description" content="MediaSave Pro - Manage supported video and audio links.">
+<link rel="manifest" href="./manifest.json">
 <title>MediaSave Pro — Video & Audio</title>
+
 <style>
 :root{
 --bg:#07130f;--panel:#0e1d17;--green:#21c47b;
@@ -71,6 +74,7 @@ footer{text-align:center;color:#6f8979;font-size:11px;line-height:1.7;padding:22
 @media(min-width:600px){.wrap{padding-top:25px}.panel{padding:24px}.hero{padding-top:22px}}
 </style>
 </head>
+
 <body>
 <div class="wrap">
 
@@ -149,11 +153,13 @@ MediaSave
 </section>
 
 <div class="ad">ADVERTISEMENT SPACE · ADS NOT ENABLED IN THIS BETA</div>
+
 <footer>
 MediaSave · Independent media utility<br>
 Not affiliated with YouTube, TikTok, Facebook or Instagram.<br>
 Only download media when you have the rights or permission.
 </footer>
+
 </div>
 
 <script>
@@ -204,6 +210,52 @@ showStatus("Link pasted. Now check the supported link.","info");
 showStatus("Clipboard access unavailable. Press and hold the box, then choose Paste.","warn");
 }
 };
+
+/* Receive a shared link from Android Share menu */
+function getSharedLink(){
+const params=new URLSearchParams(window.location.search);
+
+const sharedUrl=params.get("url")||"";
+const sharedText=params.get("text")||"";
+const sharedTitle=params.get("title")||"";
+
+const candidates=[sharedUrl,sharedText,sharedTitle];
+
+for(const item of candidates){
+if(!item)continue;
+
+const match=item.match(/https?:\/\/[^\s<>"']+/i);
+
+if(match){
+const clean=match[0].replace(/[),.!?;]+$/,"");
+
+try{
+const parsed=new URL(clean);
+if(parsed.protocol==="https:")return clean;
+}catch(error){}
+}
+}
+return "";
+}
+
+const incomingLink=getSharedLink();
+
+if(incomingLink){
+$("url").value=incomingLink;
+showStatus("✓ Shared link received. Select Video or Audio, then check the link.","info");
+
+/* Remove share parameters after receiving the link */
+window.history.replaceState({},document.title,window.location.pathname);
+}
+
+/* Register the service worker */
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./sw.js")
+.then(()=>console.log("MediaSave service worker registered"))
+.catch(error=>console.error("Service worker error:",error));
+});
+}
 
 $("check").onclick=async()=>{
 const raw=$("url").value.trim();
